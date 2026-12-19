@@ -15,10 +15,9 @@ const averagePerfectPerformanceOfOpponents: Tiebreak = (
     const ptp = perfectTournamentPerformance(opponentId, rounds, players);
     ptpValues.push(ptp);
   }
-  if (ptpValues.length === 0) {
-    return 0;
-  }
-  return ptpValues.reduce((sum, v) => sum + v, 0) / ptpValues.length;
+  return ptpValues.length === 0
+    ? 0
+    : ptpValues.reduce((sum, v) => sum + v, 0) / ptpValues.length;
 };
 
 export {

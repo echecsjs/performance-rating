@@ -16,10 +16,9 @@ const averagePerformanceRatingOfOpponents: Tiebreak = (
     const tpr = tournamentPerformanceRating(opponentId, rounds, players);
     tprValues.push(tpr);
   }
-  if (tprValues.length === 0) {
-    return 0;
-  }
-  return tprValues.reduce((sum, v) => sum + v, 0) / tprValues.length;
+  return tprValues.length === 0
+    ? 0
+    : tprValues.reduce((sum, v) => sum + v, 0) / tprValues.length;
 };
 
 export {
