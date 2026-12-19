@@ -32,13 +32,10 @@ function averageRatingOfOpponents(
       opponentRatings.push(opponent.rating);
     }
   }
-  if (opponentRatings.length === 0) {
-    return 0;
-  }
-  return (
-    opponentRatings.reduce((accumulator, r) => accumulator + r, 0) /
-    opponentRatings.length
-  );
+  return opponentRatings.length === 0
+    ? 0
+    : opponentRatings.reduce((accumulator, r) => accumulator + r, 0) /
+        opponentRatings.length;
 }
 
 function playerScore(player: string, rounds: CompletedRound[]): number {
